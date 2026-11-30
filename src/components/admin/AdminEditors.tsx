@@ -25,20 +25,27 @@ const TOPICS: CurriculumTopic[] = [
 
 const LEVELS: ClassLevel[] = ['S3', 'S4', 'S3-S4'];
 
+const fieldClass =
+  'w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#0B1120] border border-[#E2E8F0] dark:border-[#1E293B] text-sm text-[#0F172A] dark:text-[#F8FAFC] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#065F46]/20 dark:focus:ring-[#10B981]/25 focus:border-[#065F46] dark:focus:border-[#10B981]';
+
+const labelClass = 'block text-xs font-semibold text-slate-700 dark:text-slate-300';
+
 const BracketHint: React.FC<{ sample?: string }> = ({
-  sample = 'Kichwa cha habari [Heading]',
+  sample = 'Kichwa cha habari [Heading].',
 }) => (
-  <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-xs text-emerald-950 flex items-start gap-2">
-    <Info className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
+  <div className="rounded-xl bg-emerald-500/8 dark:bg-[#10B981]/10 border border-emerald-500/20 p-3 text-xs text-slate-700 dark:text-slate-200 flex items-start gap-2">
+    <Info className="w-4 h-4 text-[#065F46] dark:text-[#10B981] shrink-0 mt-0.5" />
     <div className="space-y-1">
       <p>
-        <strong>[EN] Bracket Tip:</strong> Wrap English translations in{' '}
-        <code className="px-1 py-0.5 rounded bg-white border border-emerald-200 font-mono">
+        <strong className="text-[#0F172A] dark:text-white">[EN] Bracket Tip:</strong> Wrap English
+        translations in{' '}
+        <code className="px-1 py-0.5 rounded bg-white dark:bg-[#131C31] border border-[#E2E8F0] dark:border-[#1E293B] font-mono text-[11px]">
           [square brackets]
         </code>{' '}
-        (e.g. <code className="font-mono">{sample}</code>). Students can toggle them ON/OFF globally.
+        (e.g. <code className="font-mono text-[11px]">{sample}</code>). Students can toggle them
+        ON/OFF globally.
       </p>
-      <p className="text-emerald-800">
+      <p className="text-slate-600 dark:text-slate-300">
         Live preview: <BilingualText text={sample} />
       </p>
     </div>
@@ -50,14 +57,16 @@ const ModalShell: React.FC<{
   onClose: () => void;
   children: React.ReactNode;
 }> = ({ title, onClose, children }) => (
-  <div className="fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div className="bg-white w-full sm:max-w-2xl max-h-[92vh] rounded-t-3xl sm:rounded-3xl shadow-xl flex flex-col overflow-hidden">
-      <div className="px-5 py-4 border-b border-stone-200 flex items-center justify-between">
-        <h2 className="font-editorial text-lg sm:text-xl font-bold text-slate-900">{title}</h2>
+  <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div className="bg-white dark:bg-[#131C31] border border-[#E2E8F0] dark:border-[#1E293B] w-full sm:max-w-2xl max-h-[92vh] rounded-t-3xl sm:rounded-2xl shadow-xl flex flex-col overflow-hidden">
+      <div className="px-5 py-4 border-b border-[#E2E8F0] dark:border-[#1E293B] flex items-center justify-between">
+        <h2 className="font-heading text-base sm:text-lg font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+          {title}
+        </h2>
         <button
           type="button"
           onClick={onClose}
-          className="p-2 rounded-lg text-slate-500 hover:bg-stone-100 cursor-pointer"
+          className="p-2 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
           aria-label="Close modal"
         >
           <X className="w-5 h-5" />
@@ -65,6 +74,29 @@ const ModalShell: React.FC<{
       </div>
       <div className="p-5 overflow-y-auto space-y-4">{children}</div>
     </div>
+  </div>
+);
+
+const ModalActions: React.FC<{
+  onClose: () => void;
+  saving: boolean;
+  saveLabel: string;
+}> = ({ onClose, saving, saveLabel }) => (
+  <div className="flex justify-end gap-2 pt-2">
+    <button
+      type="button"
+      onClick={onClose}
+      className="px-4 py-2.5 rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+    >
+      Cancel
+    </button>
+    <button
+      type="submit"
+      disabled={saving}
+      className="px-5 py-2.5 rounded-xl bg-[#065F46] hover:bg-[#047857] dark:bg-[#10B981] dark:hover:bg-emerald-400 disabled:opacity-60 text-white dark:text-[#0B1120] text-xs sm:text-sm font-heading font-bold cursor-pointer"
+    >
+      {saving ? 'Saving...' : saveLabel}
+    </button>
   </div>
 );
 
@@ -131,23 +163,23 @@ export const LessonEditorModal: React.FC<{
         <BracketHint />
 
         <div className="space-y-1">
-          <label className="text-xs font-semibold text-slate-700">Title</label>
+          <label className={labelClass}>Title</label>
           <input
             required
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="e.g. Uandishi wa Hotuba [Speech Writing]"
-            className="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm"
+            className={fieldClass}
           />
         </div>
 
         <div className="grid grid-cols-2 gap-3">
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-slate-700">Topic</label>
+            <label className={labelClass}>Topic</label>
             <select
               value={topic}
               onChange={(e) => setTopic(e.target.value as CurriculumTopic)}
-              className="w-full px-3 py-2.5 rounded-xl border border-stone-200 text-sm bg-white"
+              className={fieldClass}
             >
               {TOPICS.map((t) => (
                 <option key={t} value={t}>
@@ -157,11 +189,11 @@ export const LessonEditorModal: React.FC<{
             </select>
           </div>
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-slate-700">Class Level</label>
+            <label className={labelClass}>Class Level</label>
             <select
               value={level}
               onChange={(e) => setLevel(e.target.value as ClassLevel)}
-              className="w-full px-3 py-2.5 rounded-xl border border-stone-200 text-sm bg-white"
+              className={fieldClass}
             >
               {LEVELS.map((l) => (
                 <option key={l} value={l}>
@@ -173,81 +205,62 @@ export const LessonEditorModal: React.FC<{
         </div>
 
         <div className="space-y-1">
-          <label className="text-xs font-semibold text-slate-700">Short Summary</label>
+          <label className={labelClass}>Short Summary</label>
           <textarea
             required
             rows={2}
             value={summary}
             onChange={(e) => setSummary(e.target.value)}
-            placeholder="Muhtasari mfupi [Short summary]..."
-            className="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm"
+            placeholder="Muhtasari mfupi [Short summary]."
+            className={fieldClass}
           />
         </div>
 
         <div className="space-y-1">
-          <label className="text-xs font-semibold text-slate-700">
-            Key Takeaways (one per line)
-          </label>
+          <label className={labelClass}>Key Takeaways (one per line)</label>
           <textarea
             rows={3}
             value={takeawaysText}
             onChange={(e) => setTakeawaysText(e.target.value)}
-            placeholder="Jambo muhimu la kwanza [First key takeaway]"
-            className="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm"
+            placeholder="Jambo muhimu la kwanza [First key takeaway]."
+            className={fieldClass}
           />
         </div>
 
         <div className="space-y-1">
-          <label className="text-xs font-semibold text-slate-700">Lesson Body / Notes</label>
+          <label className={labelClass}>Lesson Body / Notes</label>
           <textarea
             required
             rows={5}
             value={content}
             onChange={(e) => setContent(e.target.value)}
             placeholder="Maelezo kamili ya somo [Full lesson explanation]..."
-            className="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm"
+            className={fieldClass}
           />
         </div>
 
         <div className="space-y-1">
-          <label className="text-xs font-semibold text-slate-700">
-            Example Sentences (one per line, optional `| note`)
-          </label>
+          <label className={labelClass}>Example Sentences (one per line, optional `| note`)</label>
           <textarea
             rows={3}
             value={examplesText}
             onChange={(e) => setExamplesText(e.target.value)}
-            placeholder="Kitabu changu kimepotea [My book is lost] | KI-VI singular"
-            className="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm"
+            placeholder="Kitabu changu kimepotea [My book is lost]. | KI-VI singular"
+            className={fieldClass}
           />
         </div>
 
-        <label className="flex items-center gap-2 text-sm font-medium text-slate-800 cursor-pointer">
+        <label className="flex items-center gap-2 text-sm font-medium text-[#0F172A] dark:text-slate-200 cursor-pointer">
           <input
             type="checkbox"
             checked={published}
             onChange={(e) => setPublished(e.target.checked)}
-            className="w-4 h-4 accent-emerald-800"
+            className="w-4 h-4 accent-[#065F46] dark:accent-[#10B981]"
           />
           <span>Publish immediately to students</span>
         </label>
 
-        <div className="flex justify-end gap-2 pt-2">
-          <button
-            type="button"
-            onClick={onClose}
-            className="px-4 py-2.5 rounded-xl border border-stone-200 text-sm font-medium text-slate-700 cursor-pointer"
-          >
-            Cancel
-          </button>
-          <button
-            type="submit"
-            disabled={saving}
-            className="px-5 py-2.5 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-white text-sm font-semibold cursor-pointer"
-          >
-            {saving ? 'Saving...' : 'Save Lesson'}
-          </button>
-        </div>
+        <ModalActions onClose={onClose} saving={saving} saveLabel="Save Lesson" />
       </form>
     </ModalShell>
   );
@@ -313,37 +326,37 @@ export const QuestionEditorModal: React.FC<{
       onClose={onClose}
     >
       <form onSubmit={handleSubmit} className="space-y-4">
-        <BracketHint sample="Andika hotuba fupi [Write a short speech]" />
+        <BracketHint sample="Andika hotuba fupi [Write a short speech]." />
 
         <div className="space-y-1">
-          <label className="text-xs font-semibold text-slate-700">Title</label>
+          <label className={labelClass}>Title</label>
           <input
             required
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="e.g. Shughuli Jumuishi: Hotuba ya Siku ya Mazingira [Environment Day Speech]"
-            className="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm"
+            className={fieldClass}
           />
         </div>
 
         <div className="grid grid-cols-3 gap-2.5">
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-slate-700">Type</label>
+            <label className={labelClass}>Type</label>
             <select
               value={type}
               onChange={(e) => setType(e.target.value as QuestionType)}
-              className="w-full px-2.5 py-2.5 rounded-xl border border-stone-200 text-sm bg-white"
+              className={fieldClass}
             >
               <option value="cbc_scenario">CBC Scenario</option>
               <option value="quick_drill">Quick Drill Quiz</option>
             </select>
           </div>
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-slate-700">Topic</label>
+            <label className={labelClass}>Topic</label>
             <select
               value={topic}
               onChange={(e) => setTopic(e.target.value as CurriculumTopic)}
-              className="w-full px-2.5 py-2.5 rounded-xl border border-stone-200 text-sm bg-white"
+              className={fieldClass}
             >
               {TOPICS.map((t) => (
                 <option key={t} value={t}>
@@ -353,11 +366,11 @@ export const QuestionEditorModal: React.FC<{
             </select>
           </div>
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-slate-700">Level</label>
+            <label className={labelClass}>Level</label>
             <select
               value={level}
               onChange={(e) => setLevel(e.target.value as ClassLevel)}
-              className="w-full px-2.5 py-2.5 rounded-xl border border-stone-200 text-sm bg-white"
+              className={fieldClass}
             >
               {LEVELS.map((l) => (
                 <option key={l} value={l}>
@@ -370,65 +383,59 @@ export const QuestionEditorModal: React.FC<{
 
         {type === 'cbc_scenario' && (
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-slate-700">
-              Scenario Context (Muktadha / Hali Halisi)
-            </label>
+            <label className={labelClass}>Scenario Context (Muktadha / Hali Halisi)</label>
             <textarea
               rows={3}
               value={scenarioContext}
               onChange={(e) => setScenarioContext(e.target.value)}
               placeholder="Eleza hali halisi ya kijamii au shuleni [Describe the real-life situation]..."
-              className="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm"
+              className={fieldClass}
             />
           </div>
         )}
 
         <div className="space-y-1">
-          <label className="text-xs font-semibold text-slate-700">Task / Question Prompt</label>
+          <label className={labelClass}>Task / Question Prompt</label>
           <textarea
             required
             rows={3}
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
             placeholder="Jukumu la mwanafunzi [Student task]..."
-            className="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm"
+            className={fieldClass}
           />
         </div>
 
         {type === 'quick_drill' ? (
-          <div className="space-y-3 rounded-xl bg-stone-50 border border-stone-200 p-3.5">
+          <div className="space-y-3 rounded-xl bg-[#F8FAFC] dark:bg-[#0B1120]/70 border border-[#E2E8F0] dark:border-[#1E293B] p-3.5">
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-slate-700">
-                Quiz Options (one per line)
-              </label>
+              <label className={labelClass}>Quiz Options (one per line)</label>
               <textarea
                 rows={4}
                 value={optionsText}
                 onChange={(e) => setOptionsText(e.target.value)}
                 placeholder={'Chaguo A [Option A]\nChaguo B [Option B]'}
-                className="w-full px-3 py-2 rounded-xl border border-stone-200 text-sm bg-white"
+                className={fieldClass}
               />
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="space-y-1">
-                <label className="text-xs font-semibold text-slate-700">
-                  Correct Option Index (0-based)
-                </label>
+                <label className={labelClass}>Correct Option Index (0-based)</label>
                 <input
                   type="number"
                   min={0}
                   value={correctOptionIndex}
                   onChange={(e) => setCorrectOptionIndex(Number(e.target.value))}
-                  className="w-full px-3 py-2 rounded-xl border border-stone-200 text-sm bg-white"
+                  className={fieldClass}
                 />
               </div>
               <div className="space-y-1">
-                <label className="text-xs font-semibold text-slate-700">Explanation</label>
+                <label className={labelClass}>Explanation</label>
                 <input
                   value={explanation}
                   onChange={(e) => setExplanation(e.target.value)}
                   placeholder="Sababu ya jibu sahihi [Why it is correct]"
-                  className="w-full px-3 py-2 rounded-xl border border-stone-200 text-sm bg-white"
+                  className={fieldClass}
                 />
               </div>
             </div>
@@ -436,58 +443,39 @@ export const QuestionEditorModal: React.FC<{
         ) : (
           <>
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-slate-700">
-                UNEB Marking Guide (Mwongozo wa Majibu)
-              </label>
+              <label className={labelClass}>UNEB Marking Guide (Mwongozo wa Majibu)</label>
               <textarea
                 rows={4}
                 value={markingGuide}
                 onChange={(e) => setMarkingGuide(e.target.value)}
-                placeholder="1. Itifaki [Protocol]...\n2. Maudhui [Content]..."
-                className="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm"
+                placeholder={'1. Itifaki [Protocol]...\n2. Maudhui [Content]...'}
+                className={fieldClass}
               />
             </div>
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-slate-700">
-                Sample Approach (Mfano wa Jibu)
-              </label>
+              <label className={labelClass}>Sample Approach (Mfano wa Jibu)</label>
               <textarea
                 rows={3}
                 value={sampleApproach}
                 onChange={(e) => setSampleApproach(e.target.value)}
                 placeholder="Mfano wa mwanzo wa jibu [Sample opening]..."
-                className="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm"
+                className={fieldClass}
               />
             </div>
           </>
         )}
 
-        <label className="flex items-center gap-2 text-sm font-medium text-slate-800 cursor-pointer">
+        <label className="flex items-center gap-2 text-sm font-medium text-[#0F172A] dark:text-slate-200 cursor-pointer">
           <input
             type="checkbox"
             checked={published}
             onChange={(e) => setPublished(e.target.checked)}
-            className="w-4 h-4 accent-emerald-800"
+            className="w-4 h-4 accent-[#065F46] dark:accent-[#10B981]"
           />
           <span>Publish immediately to students</span>
         </label>
 
-        <div className="flex justify-end gap-2 pt-2">
-          <button
-            type="button"
-            onClick={onClose}
-            className="px-4 py-2.5 rounded-xl border border-stone-200 text-sm font-medium text-slate-700 cursor-pointer"
-          >
-            Cancel
-          </button>
-          <button
-            type="submit"
-            disabled={saving}
-            className="px-5 py-2.5 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-white text-sm font-semibold cursor-pointer"
-          >
-            {saving ? 'Saving...' : 'Save Question'}
-          </button>
-        </div>
+        <ModalActions onClose={onClose} saving={saving} saveLabel="Save Question" />
       </form>
     </ModalShell>
   );
@@ -537,117 +525,100 @@ export const PastPaperEditorModal: React.FC<{
   return (
     <ModalShell title={initial ? 'Edit Past Paper' : 'Add Past Paper'} onClose={onClose}>
       <form onSubmit={handleSubmit} className="space-y-4">
-        <BracketHint sample="Mtihani wa Mwisho wa Mwaka [End of Year Exam]" />
+        <BracketHint sample="Mtihani wa Mwisho wa Mwaka [End of Year Exam]." />
 
         <div className="space-y-1">
-          <label className="text-xs font-semibold text-slate-700">Paper Title</label>
+          <label className={labelClass}>Paper Title</label>
           <input
             required
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="e.g. UNEB 336/1 — Karatasi ya Mfano [Sample Paper]"
-            className="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm"
+            className={fieldClass}
           />
         </div>
 
         <div className="grid grid-cols-3 gap-2.5">
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-slate-700">Year</label>
+            <label className={labelClass}>Year</label>
             <input
               type="number"
               required
               value={year}
               onChange={(e) => setYear(Number(e.target.value))}
-              className="w-full px-3 py-2.5 rounded-xl border border-stone-200 text-sm"
+              className={fieldClass}
             />
           </div>
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-slate-700">Paper No.</label>
+            <label className={labelClass}>Paper No.</label>
             <select
               value={paperNumber}
               onChange={(e) => setPaperNumber(e.target.value)}
-              className="w-full px-3 py-2.5 rounded-xl border border-stone-200 text-sm bg-white"
+              className={fieldClass}
             >
               <option value="336/1">336/1</option>
               <option value="336/2">336/2</option>
             </select>
           </div>
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-slate-700">Term / Set</label>
+            <label className={labelClass}>Term / Set</label>
             <input
               required
               value={term}
               onChange={(e) => setTerm(e.target.value)}
               placeholder="Term 3 / UNEB"
-              className="w-full px-3 py-2.5 rounded-xl border border-stone-200 text-sm"
+              className={fieldClass}
             />
           </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-slate-700">Source / School</label>
+            <label className={labelClass}>Source / School</label>
             <input
               required
               value={source}
               onChange={(e) => setSource(e.target.value)}
               placeholder="e.g. UNEB / Wakisha / Kampala Mock"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm"
+              className={fieldClass}
             />
           </div>
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-slate-700">PDF / Resource URL</label>
+            <label className={labelClass}>PDF / Resource URL</label>
             <input
               required
               type="url"
               value={resourceUrl}
               onChange={(e) => setResourceUrl(e.target.value)}
               placeholder="https://..."
-              className="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm"
+              className={fieldClass}
             />
           </div>
         </div>
 
         <div className="space-y-1">
-          <label className="text-xs font-semibold text-slate-700">
-            Examiner Tips (Vidokezo vya Mtahini)
-          </label>
+          <label className={labelClass}>Examiner Tips (Vidokezo vya Mtahini)</label>
           <textarea
             required
             rows={3}
             value={examinerTips}
             onChange={(e) => setExaminerTips(e.target.value)}
             placeholder="Tahadhari muhimu kwa watahiniwa [Key traps to avoid]..."
-            className="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm"
+            className={fieldClass}
           />
         </div>
 
-        <label className="flex items-center gap-2 text-sm font-medium text-slate-800 cursor-pointer">
+        <label className="flex items-center gap-2 text-sm font-medium text-[#0F172A] dark:text-slate-200 cursor-pointer">
           <input
             type="checkbox"
             checked={published}
             onChange={(e) => setPublished(e.target.checked)}
-            className="w-4 h-4 accent-emerald-800"
+            className="w-4 h-4 accent-[#065F46] dark:accent-[#10B981]"
           />
           <span>Publish immediately to students</span>
         </label>
 
-        <div className="flex justify-end gap-2 pt-2">
-          <button
-            type="button"
-            onClick={onClose}
-            className="px-4 py-2.5 rounded-xl border border-stone-200 text-sm font-medium text-slate-700 cursor-pointer"
-          >
-            Cancel
-          </button>
-          <button
-            type="submit"
-            disabled={saving}
-            className="px-5 py-2.5 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-white text-sm font-semibold cursor-pointer"
-          >
-            {saving ? 'Saving...' : 'Save Past Paper'}
-          </button>
-        </div>
+        <ModalActions onClose={onClose} saving={saving} saveLabel="Save Past Paper" />
       </form>
     </ModalShell>
   );
@@ -698,15 +669,15 @@ export const ExtraEditorModal: React.FC<{
       onClose={onClose}
     >
       <form onSubmit={handleSubmit} className="space-y-4">
-        <BracketHint sample="Kufa moyo [To lose heart / give up]" />
+        <BracketHint sample="Kufa moyo [To lose heart / give up]." />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-slate-700">Category</label>
+            <label className={labelClass}>Category</label>
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value as ExtraCategory)}
-              className="w-full px-3 py-2.5 rounded-xl border border-stone-200 text-sm bg-white"
+              className={fieldClass}
             >
               <option value="Methali">Methali [Proverb]</option>
               <option value="Nahau">Nahau [Idiom]</option>
@@ -715,87 +686,70 @@ export const ExtraEditorModal: React.FC<{
             </select>
           </div>
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-slate-700">Label / Subtitle</label>
+            <label className={labelClass}>Label / Subtitle</label>
             <input
               required
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. Nahau ya Uvumilivu [Idiom of Perseverance]"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm"
+              className={fieldClass}
             />
           </div>
         </div>
 
         <div className="space-y-1">
-          <label className="text-xs font-semibold text-slate-700">
-            Proverb / Idiom / Term (Kiswahili + [EN])
-          </label>
+          <label className={labelClass}>Proverb / Idiom / Term (Kiswahili + [EN])</label>
           <input
             required
             value={termSw}
             onChange={(e) => setTermSw(e.target.value)}
-            placeholder="e.g. Mgeni njoo mwenyeji apone [Welcome guest, host prospers]"
-            className="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm"
+            placeholder="e.g. Mgeni njoo mwenyeji apone [Welcome guest, host prospers]."
+            className={fieldClass}
           />
         </div>
 
         <div className="space-y-1">
-          <label className="text-xs font-semibold text-slate-700">Meaning (Maana)</label>
+          <label className={labelClass}>Meaning (Maana)</label>
           <textarea
             required
             rows={2}
             value={meaning}
             onChange={(e) => setMeaning(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm"
+            className={fieldClass}
           />
         </div>
 
         <div className="space-y-1">
-          <label className="text-xs font-semibold text-slate-700">Usage Example (Matumizi)</label>
+          <label className={labelClass}>Usage Example (Matumizi)</label>
           <textarea
             required
             rows={2}
             value={usageExample}
             onChange={(e) => setUsageExample(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm"
+            className={fieldClass}
           />
         </div>
 
         <div className="space-y-1">
-          <label className="text-xs font-semibold text-slate-700">Exam Tip (Optional)</label>
+          <label className={labelClass}>Exam Tip (Optional)</label>
           <input
             value={examTip}
             onChange={(e) => setExamTip(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm"
+            className={fieldClass}
           />
         </div>
 
-        <label className="flex items-center gap-2 text-sm font-medium text-slate-800 cursor-pointer">
+        <label className="flex items-center gap-2 text-sm font-medium text-[#0F172A] dark:text-slate-200 cursor-pointer">
           <input
             type="checkbox"
             checked={published}
             onChange={(e) => setPublished(e.target.checked)}
-            className="w-4 h-4 accent-emerald-800"
+            className="w-4 h-4 accent-[#065F46] dark:accent-[#10B981]"
           />
           <span>Publish immediately to students</span>
         </label>
 
-        <div className="flex justify-end gap-2 pt-2">
-          <button
-            type="button"
-            onClick={onClose}
-            className="px-4 py-2.5 rounded-xl border border-stone-200 text-sm font-medium text-slate-700 cursor-pointer"
-          >
-            Cancel
-          </button>
-          <button
-            type="submit"
-            disabled={saving}
-            className="px-5 py-2.5 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-white text-sm font-semibold cursor-pointer"
-          >
-            {saving ? 'Saving...' : 'Save Material'}
-          </button>
-        </div>
+        <ModalActions onClose={onClose} saving={saving} saveLabel="Save Material" />
       </form>
     </ModalShell>
   );

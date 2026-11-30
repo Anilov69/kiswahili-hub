@@ -6,7 +6,8 @@ A mobile-first, production-grade web application built for **Senior 3 and Senior
 
 ## Key Features
 
-- **Signature Global `[EN]` Bracket Toggle:** Persistent header switch (`[EN] Tafsiri: ON / OFF`) that shows inline English translations inside `[square brackets]` when ON, and hides them cleanly when OFF so learners can self-test in pure Kiswahili.
+- **Persistent Light & Dark Mode:** One-tap Sun/Moon header toggle persisted in `localStorage` (defaulting to system preference with zero white flash on load).
+- **Signature Global `[EN]` Bracket Toggle:** Persistent header switch (`[EN] ON / OFF`) that renders subtle inline `[English]` translations when ON, and hides them cleanly when OFF so learners can self-test in pure Kiswahili.
 - **Four Core Student Modules:**
   1. **Masomo** *(Structured Lessons)*: Topic & S3/S4 filtered lessons with key takeaways, annotated examples, and practice check-ins.
   2. **Benki ya Maswali** *(Question Bank & CBC Scenarios)*: Real-life *Shughuli Jumuishi* (Activities of Integration) with a collapsible **Ona Mwongozo wa Majibu [View Marking Guide & Sample Approach]** drawer and quick-drill quizzes.

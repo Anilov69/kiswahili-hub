@@ -47,13 +47,24 @@ export function useTranslationToggle(): TranslationContextValue {
 }
 
 /**
- * Strips [bracketed English] segments for pure-Swahili rendering or clean search indexing.
+ * Strips [bracketed English] segments for pure-Swahili rendering or search indexing
+ * while preserving line breaks and attaching trailing punctuation cleanly.
  */
 export function stripBrackets(text: string): string {
   return text
-    .replace(/\s*\[[^\]]+\]/g, '')
-    .replace(/\s{2,}/g, ' ')
+    .replace(/[ \t]*\[[^\]]+\]/g, '')
+    .replace(/[ \t]+([.,;:!?])/g, '$1')
+    .replace(/[ \t]{2,}/g, ' ')
+    .replace(/^[ \t]+|[ \t]+$/gm, '')
     .trim();
+}
+
+/**
+ * Normalizes punctuation spacing when [English] brackets are visible
+ * so periods and commas attach directly to the closing bracket (...confidence].).
+ */
+function normalizeVisibleBrackets(text: string): string {
+  return text.replace(/(\])[ \t]+([.,;:!?])/g, '$1$2');
 }
 
 interface BilingualTextProps {
@@ -63,9 +74,9 @@ interface BilingualTextProps {
 }
 
 /**
- * Renders Kiswahili text with inline [English] translations.
- * When global [EN] Tafsiri is ON, [English] segments render in clean styled brackets.
- * When OFF, [English] segments are hidden seamlessly with zero layout shift.
+ * Renders Kiswahili text with subtle, borderless inline [English] translations.
+ * When global [EN] is ON, [English] segments appear as clean secondary inline text.
+ * When OFF, [English] segments are removed seamlessly with zero layout shift.
  */
 export const BilingualText: React.FC<BilingualTextProps> = ({
   text,
@@ -77,14 +88,14 @@ export const BilingualText: React.FC<BilingualTextProps> = ({
   if (!text) return null;
 
   if (!showEnglish) {
-    return <span className={className}>{stripBrackets(text)}</span>;
+    return <span className={className || undefined}>{stripBrackets(text)}</span>;
   }
 
-  // Split text preserving [bracketed] segments
-  const parts = text.split(/(\[[^\]]+\])/g);
+  const normalized = normalizeVisibleBrackets(text);
+  const parts = normalized.split(/(\[[^\]]+\])/g);
 
   return (
-    <span className={className}>
+    <span className={className || undefined}>
       {parts.map((part, index) => {
         if (part.startsWith('[') && part.endsWith(']') && part.length > 2) {
           return (

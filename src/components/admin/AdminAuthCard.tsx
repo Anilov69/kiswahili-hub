@@ -28,23 +28,26 @@ export const AdminAuthCard: React.FC = () => {
     }
   };
 
+  const inputClass =
+    'w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#0B1120] border border-[#E2E8F0] dark:border-[#1E293B] text-sm text-[#0F172A] dark:text-[#F8FAFC] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#065F46]/20 dark:focus:ring-[#10B981]/25 focus:border-[#065F46] dark:focus:border-[#10B981] min-h-[42px]';
+
   return (
-    <div className="max-w-md mx-auto py-6">
-      <div className="rounded-3xl bg-white border border-stone-200 p-6 sm:p-8 shadow-sm space-y-6">
-        <div className="space-y-2 text-center">
-          <div className="w-12 h-12 rounded-2xl bg-emerald-900 text-white flex items-center justify-center mx-auto">
-            <ShieldCheck className="w-6 h-6" />
+    <div className="max-w-md mx-auto py-4 sm:py-8">
+      <div className="rounded-2xl bg-white dark:bg-[#131C31] border border-[#E2E8F0] dark:border-[#1E293B] p-6 sm:p-7 shadow-sm space-y-5">
+        <div className="space-y-1.5 text-center">
+          <div className="w-11 h-11 rounded-2xl bg-[#065F46] dark:bg-[#10B981] text-white dark:text-[#0B1120] flex items-center justify-center mx-auto shadow-xs">
+            <ShieldCheck className="w-5 h-5" />
           </div>
-          <h1 className="font-editorial text-2xl font-bold text-slate-900">
+          <h1 className="font-heading text-xl sm:text-2xl font-bold text-[#0F172A] dark:text-[#F8FAFC]">
             Kiswahili Hub Admin
           </h1>
-          <p className="text-xs sm:text-sm text-slate-600">
+          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
             Instant email &amp; password access — no OTP or email verification required.
           </p>
         </div>
 
-        <div className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 font-medium">
-          <Zap className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+        <div className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs text-[#065F46] dark:text-[#10B981] font-medium">
+          <Zap className="w-3.5 h-3.5 shrink-0" />
           <span>
             {storageMode === 'cloud'
               ? 'Connected to Supabase Cloud Persistence'
@@ -53,15 +56,17 @@ export const AdminAuthCard: React.FC = () => {
         </div>
 
         {/* Mode Switcher */}
-        <div className="grid grid-cols-2 rounded-xl bg-stone-100 p-1">
+        <div className="grid grid-cols-2 rounded-xl bg-[#F8FAFC] dark:bg-[#0B1120] border border-[#E2E8F0] dark:border-[#1E293B] p-1">
           <button
             type="button"
             onClick={() => {
               setMode('signup');
               setError(null);
             }}
-            className={`py-2 rounded-lg text-sm font-semibold transition-colors cursor-pointer ${
-              mode === 'signup' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'
+            className={`py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+              mode === 'signup'
+                ? 'bg-white dark:bg-[#131C31] text-[#0F172A] dark:text-[#F8FAFC] shadow-2xs border border-[#E2E8F0] dark:border-[#1E293B]'
+                : 'text-slate-500 dark:text-slate-400 hover:text-[#0F172A] dark:hover:text-white'
             }`}
           >
             Create Account
@@ -72,52 +77,58 @@ export const AdminAuthCard: React.FC = () => {
               setMode('signin');
               setError(null);
             }}
-            className={`py-2 rounded-lg text-sm font-semibold transition-colors cursor-pointer ${
-              mode === 'signin' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'
+            className={`py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+              mode === 'signin'
+                ? 'bg-white dark:bg-[#131C31] text-[#0F172A] dark:text-[#F8FAFC] shadow-2xs border border-[#E2E8F0] dark:border-[#1E293B]'
+                : 'text-slate-500 dark:text-slate-400 hover:text-[#0F172A] dark:hover:text-white'
             }`}
           >
             Sign In
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-3.5">
           {mode === 'signup' && (
             <div className="space-y-1">
-              <label className="block text-xs font-semibold text-slate-700">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
                 Admin Name (Optional)
               </label>
               <div className="relative">
-                <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <User className="w-4 h-4 text-slate-400 dark:text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. Mwalimu Andrew"
-                  className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700/25 focus:border-emerald-700 min-h-[44px]"
+                  className={inputClass}
                 />
               </div>
             </div>
           )}
 
           <div className="space-y-1">
-            <label className="block text-xs font-semibold text-slate-700">Email Address</label>
+            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+              Email Address
+            </label>
             <div className="relative">
-              <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Mail className="w-4 h-4 text-slate-400 dark:text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="admin@kiswahilihub.ug"
-                className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700/25 focus:border-emerald-700 min-h-[44px]"
+                className={inputClass}
               />
             </div>
           </div>
 
           <div className="space-y-1">
-            <label className="block text-xs font-semibold text-slate-700">Password</label>
+            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+              Password
+            </label>
             <div className="relative">
-              <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Lock className="w-4 h-4 text-slate-400 dark:text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="password"
                 required
@@ -125,13 +136,13 @@ export const AdminAuthCard: React.FC = () => {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="At least 6 characters"
-                className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700/25 focus:border-emerald-700 min-h-[44px]"
+                className={inputClass}
               />
             </div>
           </div>
 
           {error && (
-            <div className="rounded-xl bg-rose-50 border border-rose-200 p-3 text-xs text-rose-800">
+            <div className="rounded-xl bg-rose-500/10 border border-rose-500/30 p-3 text-xs text-rose-700 dark:text-rose-300">
               {error}
             </div>
           )}
@@ -139,7 +150,7 @@ export const AdminAuthCard: React.FC = () => {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full py-3 rounded-xl bg-emerald-900 hover:bg-emerald-800 disabled:opacity-60 text-white font-semibold text-sm transition-colors cursor-pointer min-h-[44px]"
+            className="w-full py-2.5 rounded-xl bg-[#065F46] hover:bg-[#047857] dark:bg-[#10B981] dark:hover:bg-emerald-400 disabled:opacity-60 text-white dark:text-[#0B1120] font-heading font-bold text-sm transition-colors cursor-pointer min-h-[44px]"
           >
             {submitting
               ? 'Please wait...'

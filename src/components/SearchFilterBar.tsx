@@ -24,22 +24,22 @@ export const SearchFilterBar: React.FC<SearchFilterBarProps> = ({
   onToggleBookmarksOnly,
 }) => {
   return (
-    <div className="space-y-3">
-      <div className="flex flex-col sm:flex-row gap-2.5">
-        <div className="relative flex-1">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+    <div className="space-y-2.5">
+      <div className="flex gap-2">
+        <div className="relative flex-1 min-w-0">
+          <Search className="w-4 h-4 text-slate-400 dark:text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="search"
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder={searchPlaceholder}
-            className="w-full pl-10 pr-9 py-2.5 rounded-xl bg-white border border-stone-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-700/25 focus:border-emerald-700 transition-all min-h-[44px]"
+            className="w-full pl-10 pr-9 py-2.5 rounded-xl bg-white dark:bg-[#131C31] border border-[#E2E8F0] dark:border-[#1E293B] text-sm text-[#0F172A] dark:text-[#F8FAFC] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#065F46]/20 dark:focus:ring-[#10B981]/25 focus:border-[#065F46] dark:focus:border-[#10B981] transition-all min-h-[42px]"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => onSearchChange('')}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
               aria-label="Clear search"
             >
               <X className="w-4 h-4" />
@@ -51,20 +51,26 @@ export const SearchFilterBar: React.FC<SearchFilterBarProps> = ({
           <button
             type="button"
             onClick={onToggleBookmarksOnly}
-            className={`inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-medium border transition-colors cursor-pointer min-h-[44px] shrink-0 ${
+            className={`inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-colors cursor-pointer min-h-[42px] shrink-0 ${
               showBookmarksOnly
-                ? 'bg-amber-100 text-amber-950 border-amber-300'
-                : 'bg-white text-slate-700 border-stone-200 hover:border-stone-300'
+                ? 'bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-500/35'
+                : 'bg-white dark:bg-[#131C31] text-slate-600 dark:text-slate-300 border-[#E2E8F0] dark:border-[#1E293B] hover:border-slate-300 dark:hover:border-slate-700'
             }`}
           >
-            <Bookmark className={`w-4 h-4 ${showBookmarksOnly ? 'fill-amber-600 text-amber-700' : ''}`} />
-            <BilingualText text="Alamisho [Saved]" />
+            <Bookmark
+              className={`w-4 h-4 ${
+                showBookmarksOnly ? 'fill-amber-500 text-amber-600 dark:text-amber-400' : ''
+              }`}
+            />
+            <span className="hidden xs:inline">
+              <BilingualText text="Alamisho [Saved]" mutedBracket />
+            </span>
           </button>
         )}
       </div>
 
       {/* Horizontal Filter Pills */}
-      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+      <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
         {filterOptions.map((opt) => {
           const active = activeFilter === opt.value;
           return (
@@ -72,13 +78,13 @@ export const SearchFilterBar: React.FC<SearchFilterBarProps> = ({
               key={opt.value}
               type="button"
               onClick={() => onFilterChange(opt.value)}
-              className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap border transition-colors cursor-pointer min-h-[36px] ${
+              className={`px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border transition-colors cursor-pointer min-h-[34px] ${
                 active
-                  ? 'bg-emerald-900 text-white border-emerald-900'
-                  : 'bg-white text-slate-700 border-stone-200 hover:border-emerald-700/50'
+                  ? 'bg-[#065F46] dark:bg-[#10B981] text-white dark:text-[#0B1120] border-[#065F46] dark:border-[#10B981] en-inherit'
+                  : 'bg-white dark:bg-[#131C31] text-slate-600 dark:text-slate-300 border-[#E2E8F0] dark:border-[#1E293B] hover:border-[#065F46]/40 dark:hover:border-[#10B981]/40'
               }`}
             >
-              <BilingualText text={opt.label} mutedBracket />
+              <BilingualText text={opt.label} mutedBracket={!active} />
             </button>
           );
         })}
