@@ -34,9 +34,11 @@ export const NyenzoPage: React.FC = () => {
   return (
     <div className="space-y-5">
       <header className="space-y-1.5">
-        <h1 className="font-heading text-xl sm:text-2xl font-bold text-[#0F172A] dark:text-[#F8FAFC]">
-          <BilingualText text="Nyenzo za Ziada [Extra Revision Materials]" mutedBracket />
-        </h1>
+        <div className="kh-header-accent">
+          <h1 className="font-heading text-xl sm:text-2xl font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+            <BilingualText text="Nyenzo za Ziada [Extra Revision Materials]" mutedBracket />
+          </h1>
+        </div>
         <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
           <BilingualText text="Kadi za haraka za Methali, Nahau, Msamiati Muhimu na maandalizi ya mtihani [High-yield cards for Proverbs, Idioms, Core Vocabulary, and exam-day checklists]." />
         </p>
@@ -62,12 +64,13 @@ export const NyenzoPage: React.FC = () => {
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-          {filtered.map((item) => {
+          {filtered.map((item, idx) => {
             const isSaved = progress.bookmarkedIds.includes(item.id);
             return (
               <article
                 key={item.id}
-                className="rounded-2xl bg-white dark:bg-[#131C31] border border-[#E2E8F0] dark:border-[#1E293B] p-4 sm:p-5 space-y-3.5 shadow-2xs hover:shadow-sm transition-all duration-150 flex flex-col justify-between"
+                style={{ animationDelay: `${Math.min(idx * 60, 360)}ms` }}
+                className="kh-rise kh-card rounded-2xl bg-white dark:bg-[#131C31] border border-[#E2E8F0] dark:border-[#1E293B] p-4 sm:p-5 space-y-3.5 shadow-2xs flex flex-col justify-between"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">

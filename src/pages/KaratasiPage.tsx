@@ -32,9 +32,11 @@ export const KaratasiPage: React.FC = () => {
   return (
     <div className="space-y-5">
       <header className="space-y-1.5">
-        <h1 className="font-heading text-xl sm:text-2xl font-bold text-[#0F172A] dark:text-[#F8FAFC]">
-          <BilingualText text="Karatasi za Zamani [Past Papers & Assessments]" mutedBracket />
-        </h1>
+        <div className="kh-header-accent">
+          <h1 className="font-heading text-xl sm:text-2xl font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+            <BilingualText text="Karatasi za Zamani [Past Papers & Assessments]" mutedBracket />
+          </h1>
+        </div>
         <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
           <BilingualText text="Mifano ya mitihani ya UNEB, majaribio ya shule na vidokezo vya mtahini [UNEB sample papers, school mocks, and examiner tips]." />
         </p>
@@ -60,12 +62,13 @@ export const KaratasiPage: React.FC = () => {
         </div>
       ) : (
         <div className="grid gap-3.5">
-          {filtered.map((paper) => {
+          {filtered.map((paper, idx) => {
             const isSaved = progress.bookmarkedIds.includes(paper.id);
             return (
               <article
                 key={paper.id}
-                className="rounded-2xl bg-white dark:bg-[#131C31] border border-[#E2E8F0] dark:border-[#1E293B] p-4 sm:p-5 space-y-3.5 shadow-2xs hover:shadow-sm transition-all duration-150"
+                style={{ animationDelay: `${Math.min(idx * 60, 360)}ms` }}
+                className="kh-rise kh-card rounded-2xl bg-white dark:bg-[#131C31] border border-[#E2E8F0] dark:border-[#1E293B] p-4 sm:p-5 space-y-3.5 shadow-2xs"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="space-y-1.5 min-w-0">

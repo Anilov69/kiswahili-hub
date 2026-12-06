@@ -46,9 +46,11 @@ export const MaswaliPage: React.FC = () => {
   return (
     <div className="space-y-5">
       <header className="space-y-1.5">
-        <h1 className="font-heading text-xl sm:text-2xl font-bold text-[#0F172A] dark:text-[#F8FAFC]">
-          <BilingualText text="Benki ya Maswali [Question Bank & CBC Scenarios]" mutedBracket />
-        </h1>
+        <div className="kh-header-accent">
+          <h1 className="font-heading text-xl sm:text-2xl font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+            <BilingualText text="Benki ya Maswali [Question Bank & CBC Scenarios]" mutedBracket />
+          </h1>
+        </div>
         <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
           <BilingualText text="Jaribu kwanza kujibu muktadha kabla ya kufungua mwongozo wa UNEB [Attempt the scenario first before revealing the UNEB marking guide]." />
         </p>
@@ -74,7 +76,7 @@ export const MaswaliPage: React.FC = () => {
         </div>
       ) : (
         <div className="space-y-3.5">
-          {filtered.map((item) => {
+          {filtered.map((item, idx) => {
             const isGuideOpen = Boolean(revealedGuides[item.id]);
             const isDone = progress.completedIds.includes(item.id);
             const isSaved = progress.bookmarkedIds.includes(item.id);
@@ -83,7 +85,8 @@ export const MaswaliPage: React.FC = () => {
             return (
               <article
                 key={item.id}
-                className={`rounded-2xl bg-white dark:bg-[#131C31] border p-4 sm:p-5 space-y-4 shadow-2xs hover:shadow-sm transition-all duration-150 ${
+                style={{ animationDelay: `${Math.min(idx * 60, 360)}ms` }}
+                className={`kh-rise kh-card rounded-2xl bg-white dark:bg-[#131C31] border p-4 sm:p-5 space-y-4 shadow-2xs ${
                   isDone
                     ? 'border-[#065F46]/40 dark:border-[#10B981]/45'
                     : 'border-[#E2E8F0] dark:border-[#1E293B]'

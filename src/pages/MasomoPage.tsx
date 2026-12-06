@@ -51,9 +51,11 @@ export const MasomoPage: React.FC = () => {
     <div className="space-y-5">
       <header className="space-y-1.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h1 className="font-heading text-xl sm:text-2xl font-bold text-[#0F172A] dark:text-[#F8FAFC]">
-            <BilingualText text="Masomo [Structured Lessons]" mutedBracket />
-          </h1>
+          <div className="kh-header-accent">
+            <h1 className="font-heading text-xl sm:text-2xl font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+              <BilingualText text="Masomo [Structured Lessons]" mutedBracket />
+            </h1>
+          </div>
           <div className="inline-flex rounded-xl bg-white dark:bg-[#131C31] border border-[#E2E8F0] dark:border-[#1E293B] p-1">
             {(['ALL', 'S3', 'S4'] as const).map((lvl) => (
               <button
@@ -96,7 +98,7 @@ export const MasomoPage: React.FC = () => {
         </div>
       ) : (
         <div className="space-y-3.5">
-          {filtered.map((lesson) => {
+          {filtered.map((lesson, idx) => {
             const isExpanded = expandedId === lesson.id;
             const isDone = progress.completedIds.includes(lesson.id);
             const isSaved = progress.bookmarkedIds.includes(lesson.id);
@@ -105,7 +107,8 @@ export const MasomoPage: React.FC = () => {
             return (
               <article
                 key={lesson.id}
-                className={`rounded-2xl bg-white dark:bg-[#131C31] border transition-all ${
+                style={{ animationDelay: `${Math.min(idx * 60, 360)}ms` }}
+                className={`kh-rise kh-card rounded-2xl bg-white dark:bg-[#131C31] border transition-all ${
                   isDone
                     ? 'border-[#065F46]/40 dark:border-[#10B981]/45'
                     : 'border-[#E2E8F0] dark:border-[#1E293B]'

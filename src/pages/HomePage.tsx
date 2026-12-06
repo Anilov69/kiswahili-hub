@@ -16,6 +16,11 @@ import { ProgressBanner } from '../components/ProgressBanner';
 export const HomePage: React.FC = () => {
   const { lessons, questions, pastPapers, extras } = useData();
 
+  const proverbs = extras.filter(
+    (e) => e.published && e.category === 'Methali' && e.termSw
+  );
+  const featuredProverb = proverbs[Math.floor(Date.now() / 86400000) % Math.max(proverbs.length, 1)];
+
   const modules = [
     {
       to: '/masomo',
@@ -68,7 +73,7 @@ export const HomePage: React.FC = () => {
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute -bottom-16 -left-10 w-56 h-56 rounded-full bg-emerald-400/10 blur-3xl"
+          className="pointer-events-none absolute -bottom-16 -left-10 w-56 h-56 rounded-full bg-emerald-400/10 blur-3xl kh-glow"
           aria-hidden="true"
         />
         <div className="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 sm:gap-6">
@@ -90,12 +95,12 @@ export const HomePage: React.FC = () => {
           <div className="shrink-0 pt-0.5 sm:pt-0">
             <Link
               to="/masomo"
-              className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-4 py-2.5 rounded-xl bg-white hover:bg-emerald-50 text-[#065F46] font-heading font-bold text-xs sm:text-sm transition-all shadow-xs min-h-[42px]"
+              className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-4 py-2.5 rounded-xl bg-white hover:bg-emerald-50 text-[#065F46] font-heading font-bold text-xs sm:text-sm transition-all shadow-xs min-h-[42px] group"
             >
               <span>
                 <BilingualText text="Anza Kusoma [Start Revising]" />
               </span>
-              <ArrowRight className="w-4 h-4 shrink-0" />
+              <ArrowRight className="w-4 h-4 shrink-0 group-hover:translate-x-0.5 transition-transform" />
             </Link>
           </div>
         </div>
@@ -113,13 +118,14 @@ export const HomePage: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3.5">
-          {modules.map((mod) => {
+          {modules.map((mod, idx) => {
             const Icon = mod.icon;
             return (
               <Link
                 key={mod.to}
                 to={mod.to}
-                className="group rounded-2xl bg-white dark:bg-[#131C31] border border-[#E2E8F0] dark:border-[#1E293B] hover:border-[#065F46]/45 dark:hover:border-[#10B981]/50 p-3.5 sm:p-4 transition-all duration-150 flex items-center gap-3.5 shadow-2xs hover:shadow-sm hover:-translate-y-0.5"
+                style={{ animationDelay: `${idx * 70}ms` }}
+                className="kh-rise kh-card group rounded-2xl bg-white dark:bg-[#131C31] border border-[#E2E8F0] dark:border-[#1E293B] hover:border-[#065F46]/45 dark:hover:border-[#10B981]/50 p-3.5 sm:p-4 flex items-center gap-3.5 shadow-2xs"
               >
                 <div
                   className={`w-10 h-10 sm:w-11 sm:h-11 rounded-xl border ${mod.iconStyle} flex items-center justify-center shrink-0`}
@@ -148,6 +154,26 @@ export const HomePage: React.FC = () => {
           })}
         </div>
       </section>
+
+      {/* Daily Methali strip — rotates from real seed content */}
+      {featuredProverb && (
+        <Link
+          to="/nyenzo"
+          className="kh-rise block rounded-2xl bg-gradient-to-r from-amber-500/10 to-emerald-500/10 dark:from-amber-500/10 dark:to-[#10B981]/10 border border-amber-500/25 dark:border-amber-500/20 p-3.5 sm:p-4 hover:border-amber-500/45 transition-colors group"
+          style={{ animationDelay: '300ms' }}
+        >
+          <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 mb-1">
+            <Sparkles className="w-3.5 h-3.5 shrink-0" />
+            <BilingualText text="Methali ya Leo [Proverb of the Day]" mutedBracket />
+          </div>
+          <p className="font-heading text-sm sm:text-base font-bold text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-[#92400E] dark:group-hover:text-amber-300 transition-colors">
+            <BilingualText text={featuredProverb.termSw} />
+          </p>
+          <p className="text-xs sm:text-[13px] text-slate-500 dark:text-slate-400 mt-1 leading-snug line-clamp-1">
+            <BilingualText text={featuredProverb.meaning} mutedBracket />
+          </p>
+        </Link>
+      )}
     </div>
   );
 };
