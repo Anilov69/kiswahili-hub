@@ -62,23 +62,27 @@ export const HomePage: React.FC = () => {
   return (
     <div className="space-y-4 sm:space-y-5">
       {/* Compact, High-Impact Hero */}
-      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#064E3B] via-[#065F46] to-[#047857] dark:from-[#064E3B] dark:via-[#065F46]/95 dark:to-[#0D3B2E] border border-emerald-700/50 dark:border-emerald-500/25 px-4 py-4 sm:px-7 sm:py-6 shadow-sm">
+      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#064E3B] via-[#065F46] to-[#047857] dark:from-[#064E3B] dark:via-[#065F46]/95 dark:to-[#0D3B2E] border border-emerald-700/50 dark:border-emerald-500/25 px-4 py-5 sm:px-7 sm:py-8 shadow-sm">
         <div
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(52,211,153,0.2),transparent_55%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(52,211,153,0.22),transparent_55%)]"
           aria-hidden="true"
         />
-        <div className="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3.5 sm:gap-6">
-          <div className="space-y-1.5 sm:space-y-2 max-w-2xl en-on-emerald">
+        <div
+          className="pointer-events-none absolute -bottom-16 -left-10 w-56 h-56 rounded-full bg-emerald-400/10 blur-3xl"
+          aria-hidden="true"
+        />
+        <div className="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 sm:gap-6">
+          <div className="space-y-2 sm:space-y-2.5 max-w-2xl en-on-emerald">
             <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-[11px] font-medium text-emerald-50">
               <Sparkles className="w-3 h-3 text-emerald-300 shrink-0" />
               <span>UCE 336 • S3 &amp; S4 New CBC Curriculum</span>
             </div>
 
-            <h1 className="font-heading text-lg sm:text-2xl font-bold leading-snug text-white">
+            <h1 className="font-heading text-xl sm:text-[28px] font-bold leading-snug text-white">
               <BilingualText text="Faulu Kiswahili cha UCE kwa Kujiamini [Excel in UCE Kiswahili with Confidence]." />
             </h1>
 
-            <p className="text-xs sm:text-sm text-emerald-50/90 leading-relaxed">
+            <p className="text-xs sm:text-sm text-emerald-50/90 leading-relaxed max-w-xl">
               <BilingualText text="Fanya mazoezi ya hali halisi (CBC), ngeli, na insha kwa urahisi kwenye simu yako [Master real-life CBC scenarios, noun classes, and composition effortlessly on mobile]." />
             </p>
           </div>
@@ -115,7 +119,7 @@ export const HomePage: React.FC = () => {
               <Link
                 key={mod.to}
                 to={mod.to}
-                className="group rounded-2xl bg-white dark:bg-[#131C31] border border-[#E2E8F0] dark:border-[#1E293B] hover:border-[#065F46]/45 dark:hover:border-[#10B981]/50 p-3.5 sm:p-4 transition-all duration-150 flex items-center gap-3.5 shadow-2xs hover:shadow-sm"
+                className="group rounded-2xl bg-white dark:bg-[#131C31] border border-[#E2E8F0] dark:border-[#1E293B] hover:border-[#065F46]/45 dark:hover:border-[#10B981]/50 p-3.5 sm:p-4 transition-all duration-150 flex items-center gap-3.5 shadow-2xs hover:shadow-sm hover:-translate-y-0.5"
               >
                 <div
                   className={`w-10 h-10 sm:w-11 sm:h-11 rounded-xl border ${mod.iconStyle} flex items-center justify-center shrink-0`}

@@ -83,7 +83,7 @@ export const MaswaliPage: React.FC = () => {
             return (
               <article
                 key={item.id}
-                className={`rounded-2xl bg-white dark:bg-[#131C31] border p-4 sm:p-5 space-y-4 shadow-2xs ${
+                className={`rounded-2xl bg-white dark:bg-[#131C31] border p-4 sm:p-5 space-y-4 shadow-2xs hover:shadow-sm transition-all duration-150 ${
                   isDone
                     ? 'border-[#065F46]/40 dark:border-[#10B981]/45'
                     : 'border-[#E2E8F0] dark:border-[#1E293B]'

@@ -42,8 +42,13 @@ export const ProgressBanner: React.FC = () => {
 
       <div className="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
         <div
-          className="h-full bg-[#065F46] dark:bg-[#10B981] rounded-full transition-all duration-300"
-          style={{ width: `${percent}%` }}
+          className="h-full bg-gradient-to-r from-[#065F46] to-emerald-500 dark:from-[#10B981] dark:to-emerald-300 rounded-full transition-all duration-500 ease-out"
+          style={{ width: `${Math.max(percent, percent > 0 ? 3 : 0)}%` }}
+          role="progressbar"
+          aria-valuenow={percent}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-label="Revision progress"
         />
       </div>
     </section>

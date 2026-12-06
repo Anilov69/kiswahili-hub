@@ -65,7 +65,7 @@ export const KaratasiPage: React.FC = () => {
             return (
               <article
                 key={paper.id}
-                className="rounded-2xl bg-white dark:bg-[#131C31] border border-[#E2E8F0] dark:border-[#1E293B] p-4 sm:p-5 space-y-3.5 shadow-2xs"
+                className="rounded-2xl bg-white dark:bg-[#131C31] border border-[#E2E8F0] dark:border-[#1E293B] p-4 sm:p-5 space-y-3.5 shadow-2xs hover:shadow-sm transition-all duration-150"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="space-y-1.5 min-w-0">

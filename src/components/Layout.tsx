@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 import {
   BookOpen,
@@ -6,9 +6,11 @@ import {
   HelpCircle,
   Home,
   Layers,
+  Menu,
   Moon,
   ShieldCheck,
   Sun,
+  X,
 } from 'lucide-react';
 import { BilingualText, useTranslationToggle } from '../context/TranslationContext';
 import { useTheme } from '../context/ThemeContext';
@@ -26,12 +28,27 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
   const { isDark, toggleTheme } = useTheme();
   const location = useLocation();
   const isAdminRoute = location.pathname.startsWith('/admin');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  // Close the mobile menu whenever the route changes
+  React.useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [location.pathname]);
+
+  const bottomNavClass = mobileMenuOpen ? 'hidden' : 'sm:hidden';
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F8FAFC] dark:bg-[#0B1120] text-[#0F172A] dark:text-[#F8FAFC] transition-colors duration-150">
       {/* Clean Single-Row Sticky Header */}
       <header className="sticky top-0 z-40 bg-[#F8FAFC]/85 dark:bg-[#0B1120]/85 backdrop-blur-xl border-b border-[#E2E8F0] dark:border-[#1E293B]">
-        <div className="max-w-5xl mx-auto px-3.5 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 flex-nowrap">
+        <div className="max-w-5xl mx-auto px-3.5 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 flex-nowrap relative">
+          {/* Skip link for keyboard users */}
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 px-3 py-1.5 rounded-lg bg-[#065F46] dark:bg-[#10B981] text-white dark:text-[#0B1120] text-xs font-semibold"
+          >
+            Rukia hadi maudhui [Skip to content]
+          </a>
           {/* Brand: K Monogram + Kiswahili Hub Wordmark */}
           <Link to="/" className="flex items-center gap-2 sm:gap-2.5 min-w-0 shrink-0 group">
             <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#065F46] dark:bg-[#10B981] text-white dark:text-[#0B1120] flex items-center justify-center font-heading font-extrabold text-sm sm:text-base shadow-xs group-hover:opacity-95 transition-opacity shrink-0">
@@ -121,12 +138,54 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               <ShieldCheck className="w-4 h-4" />
               <span className="hidden sm:inline">Admin</span>
             </Link>
+
+            {/* Mobile Nav Toggle (tablets + small desktops below lg) */}
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((v) => !v)}
+              aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={mobileMenuOpen}
+              className="lg:hidden w-9 h-9 rounded-xl inline-flex items-center justify-center bg-white dark:bg-[#131C31] border border-[#E2E8F0] dark:border-[#1E293B] text-slate-600 dark:text-slate-300 hover:text-[#0F172A] dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-700 transition-colors cursor-pointer shrink-0"
+            >
+              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            </button>
           </div>
         </div>
+
+        {/* Dropdown Nav Panel (md–lg: shows when no bottom tab bar is available) */}
+        {mobileMenuOpen && (
+          <nav
+            className="lg:hidden border-t border-[#E2E8F0] dark:border-[#1E293B] bg-white/95 dark:bg-[#131C31]/95 backdrop-blur-xl"
+            aria-label="Mobile Menu"
+          >
+            <div className="max-w-5xl mx-auto px-4 sm:px-6 py-2.5 grid grid-cols-2 sm:grid-cols-3 gap-1.5">
+              {NAV_ITEMS.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <NavLink
+                    key={item.to}
+                    to={item.to}
+                    end={item.to === '/'}
+                    className={({ isActive }) =>
+                      `flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-semibold border transition-colors ${
+                        isActive
+                          ? 'bg-[#065F46] dark:bg-[#10B981] text-white dark:text-[#0B1120] border-transparent'
+                          : 'bg-[#F8FAFC] dark:bg-[#0B1120]/60 text-slate-700 dark:text-slate-300 border-[#E2E8F0] dark:border-[#1E293B] hover:border-[#065F46]/40 dark:hover:border-[#10B981]/40'
+                      }`
+                    }
+                  >
+                    <Icon className="w-4 h-4 shrink-0" />
+                    {item.short}
+                  </NavLink>
+                );
+              })}
+            </div>
+          </nav>
+        )}
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-36 lg:pb-12">
+      <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-28 sm:pb-12" id="main-content">
         {children}
       </main>
 
@@ -143,9 +202,9 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
         </div>
       </footer>
 
-      {/* Mobile Bottom Navigation (Generous pb-16 safe-area padding to clear floating badges) */}
+      {/* Mobile Bottom Navigation (phones only — tablets use the header menu) */}
       <nav
-        className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-[#131C31]/95 backdrop-blur-xl border-t border-[#E2E8F0] dark:border-[#1E293B] pt-1.5 pb-16"
+        className={`${bottomNavClass} fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-[#131C31]/95 backdrop-blur-xl border-t border-[#E2E8F0] dark:border-[#1E293B] pt-1.5 pb-[calc(1rem+env(safe-area-inset-bottom))}`}
         aria-label="Mobile Navigation"
       >
         <div className="grid grid-cols-5 max-w-lg mx-auto px-2">
